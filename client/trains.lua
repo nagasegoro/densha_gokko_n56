@@ -40,7 +40,11 @@ function SpeedOf(veh)
     return #GetEntityVelocity(veh)
 end
 
--- 車を隠すと、ゲームが乗っている人まで隠すので、人だけ元に戻す
+-- 車が隠れると、ゲームが乗っている人まで隠す。車を隠すのは他の人の画面や同期のこともあるので、消えていたらいつでも戻す
+function ShowPed(ped)
+    if not IsEntityVisible(ped) then SetEntityVisible(ped, true, false) end
+end
+
 local function hide(veh)
     if not IsEntityVisible(veh) then return end
     local driver = GetPedInVehicleSeat(veh, -1)
@@ -71,6 +75,8 @@ CreateThread(function()
                 seen[veh] = true
                 -- 走っている最中に運転手が降りたら、ふつうの車と同じく、止まるまで転がる
                 if display then hide(veh) else ShowTrain(veh, #riders > 0 or not IsVehicleSeatFree(veh, -1) or SpeedOf(veh) > 1.0) end
+                local driver = riders[1] and riders[1] ~= MyId and PedOf(riders[1])
+                if driver then ShowPed(driver) end
                 local train = Trains[veh]
                 if not train then
                     train = { riders = riders, display = display, length = math.max(0.0, #riders - 1.0), height = #riders > 0 and Config.Rope.z or Config.Rope.ground, bell = Entity(veh).state.denshaBell }

@@ -128,7 +128,7 @@ local function drive(ped, veh)
         if GetGameTimer() - ride.jump > 2500 then ride.jump = nil end
         return
     end
-    if GetGameTimer() - ride.since < 3000 and ride.standing and not IsEntityVisible(ped) then SetEntityVisible(ped, true, false) end
+    if ride.standing then ShowPed(ped) end
     standUp(veh)
     if GetEntitySpeedVector(veh, true).y * 3.6 < -Config.ReverseKmh then DisableControlAction(0, BRAKE, true) end
     PlayMove(ped, veh, true)
@@ -219,7 +219,10 @@ CreateThread(function()
     while true do
         local ped = PlayerPedId()
         local veh = not ride and GetVehiclePedIsIn(ped, false) or 0
-        if veh ~= 0 and GetEntityModel(veh) == MODEL and not IsEntityDead(ped) then PlayMove(ped, veh, true) end
+        if veh ~= 0 and GetEntityModel(veh) == MODEL and not IsEntityDead(ped) then
+            ShowPed(ped)
+            PlayMove(ped, veh, true)
+        end
         Wait(0)
     end
 end)

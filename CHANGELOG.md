@@ -1,5 +1,8 @@
 # Changelog
 
+## [0.1.1] - 2026-12-30
+- Fixed: the driver could stay invisible on servers with several players. The driver is now made visible again for as long as they drive, on every player's screen. / 複数人のサーバーで、運転手が見えないままになることがある不具合への対策。
+
 ## [0.1.0] - 2026-12-26
 First public version. / 最初の公開版。
 - A loop of rope to run in together. It grows and shrinks with the number of riders; no limit on riders by default.
