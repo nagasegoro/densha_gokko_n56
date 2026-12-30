@@ -40,22 +40,14 @@ function SpeedOf(veh)
     return #GetEntityVelocity(veh)
 end
 
--- 車が隠れると、ゲームが乗っている人まで隠す。車を隠すのは他の人の画面や同期のこともあるので、消えていたらいつでも戻す
+-- 自分が消えていたら戻す
 function ShowPed(ped)
     if not IsEntityVisible(ped) then SetEntityVisible(ped, true, false) end
 end
 
-local function hide(veh)
-    if not IsEntityVisible(veh) then return end
-    local driver = GetPedInVehicleSeat(veh, -1)
-    local seen = driver ~= 0 and IsEntityVisible(driver)
-    SetEntityVisible(veh, false, false)
-    if seen then SetEntityVisible(driver, true, false) end
-end
-
--- 車は見せない(車の下の四角い影も出なくなる)。誰も乗っていない間は、ぶつからないようにする
+-- 土台の車は、模型が 4 mm の点なので見えない。SetEntityVisible で隠すと、ほかの人の画面で運転手と縄まで消えるので、隠さない
+-- 誰も乗っていない間は、ぶつからないようにする
 function ShowTrain(veh, ridden)
-    hide(veh)
     if not ridden and NetworkHasControlOfEntity(veh) and not IsEntityPositionFrozen(veh) then SetVehicleOnGroundProperly(veh) end
     if (GetEntityCollisionDisabled(veh) and true or false) == ridden then SetEntityCollision(veh, ridden, ridden) end
     if NetworkHasControlOfEntity(veh) then FreezeEntityPosition(veh, not ridden) end
@@ -74,9 +66,7 @@ CreateThread(function()
                 local riders, display = Entity(veh).state.densha or {}, not NetworkGetEntityIsNetworked(veh)
                 seen[veh] = true
                 -- 走っている最中に運転手が降りたら、ふつうの車と同じく、止まるまで転がる
-                if display then hide(veh) else ShowTrain(veh, #riders > 0 or not IsVehicleSeatFree(veh, -1) or SpeedOf(veh) > 1.0) end
-                local driver = riders[1] and riders[1] ~= MyId and PedOf(riders[1])
-                if driver then ShowPed(driver) end
+                if not display then ShowTrain(veh, #riders > 0 or not IsVehicleSeatFree(veh, -1) or SpeedOf(veh) > 1.0) end
                 local train = Trains[veh]
                 if not train then
                     train = { riders = riders, display = display, length = math.max(0.0, #riders - 1.0), height = #riders > 0 and Config.Rope.z or Config.Rope.ground, bell = Entity(veh).state.denshaBell }

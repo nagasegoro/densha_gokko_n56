@@ -2,7 +2,7 @@
 
 A **loop of rope you run in together**, for FiveM. It is the children's "let's play trains" game turned into a vehicle: the driver runs at the front, the passengers line up behind, and **the rope grows with every rider**. It has a headlight, a tail light and a metro horn, and it does up to 250 km/h.
 
-> **Status: first version (v0.1.1).** The author tested it in the game on one client, with dolls and street NPCs as passengers. Not tested yet: buying it in a shop, garages, keys, two or more real players on one train, frameworks other than Qbox.
+> **Status: first version (v0.1.3).** The author tested it in the game with dolls and street NPCs as passengers, and with two real players. Not tested yet: buying it in a shop, garages, keys, three or more real players on one train, frameworks other than Qbox.
 
 It needs OneSync. No other dependencies. With Qbox's `qbx_vehiclekeys`, the train also uses its keys and locks.
 

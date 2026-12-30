@@ -5,7 +5,7 @@ lua54 'yes'
 name 'densha_gokko_n56'
 author 'N.GORO & Claude'
 description 'Densha GOkko N56 - run together inside a loop of rope that grows with every rider. / 縄の輪に入って、みんなで走る乗り物。乗る人が増えると、縄が伸びる。'
-version '0.1.1'
+version '0.1.3'
 license 'MIT'
 
 dependencies { '/onesync' }

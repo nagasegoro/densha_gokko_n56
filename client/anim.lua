@@ -79,10 +79,6 @@ CreateThread(function()
                 for i, rider in ipairs(train.riders) do
                     local ped = PedOf(rider)
                     if ped then
-                        if i == 1 and ped ~= PlayerPedId() then
-                            ShowPed(ped)
-                            SetEntityLocallyVisible(ped)
-                        end
                         DressRider(ped, veh, i - 1)
                     end
                 end
